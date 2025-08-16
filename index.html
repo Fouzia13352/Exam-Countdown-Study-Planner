@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Countdown & Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> Exam Countdown & Study Planner</h1>
+                <p>Organize your study schedule with real-time countdown timers</p>
+            </div>
+            <div id="liveCountdowns" class="live-countdowns"></div>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Create New Study Plan</h2>
+                </div>
+                <form id="studyForm" class="study-form">
+                    <div class="form-group">
+                        <label for="examName"><i class="fas fa-book"></i> Exam Name</label>
+                        <input type="text" id="examName" class="form-input" placeholder="Enter exam name..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="examDate"><i class="fas fa-calendar-alt"></i> Exam Date</label>
+                        <input type="date" id="examDate" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studyHours"><i class="fas fa-clock"></i> Daily Study Hours</label>
+                        <input type="number" id="studyHours" class="form-input" min="1" max="24" value="2" required>
+                    </div>
+                    
+                    <div id="topicsContainer" class="topics-container"></div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="addTopicBtn" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i> Add Topic
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Generate Study Plan
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="plans-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list-alt"></i> Your Study Plans</h2>
+                    <button id="togglePlansBtn" class="btn btn-outline">
+                        <i class="fas fa-eye"></i> Show Plans
+                    </button>
+                </div>
+                <div id="plansContainer" class="plans-container hidden"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Study plan generated successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
